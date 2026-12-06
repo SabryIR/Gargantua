@@ -4,6 +4,8 @@
 
 A real-time, single-file WebGL2 renderer of a near-extremal Kerr black hole with an edge-on accretion disk, gravitational lensing, and relativistic beaming. Everything is generated in the fragment shader — no meshes, no textures, no external asset downloads (other than three.js from a CDN).
 
+[README em português](https://github.com/SabryIR/Gargantua/blob/main/README.pt-BR.md)
+
 ## What you see
 
 - **Elliptical shadow** slightly larger than the Schwarzschild silhouette √3·M ≈ 1.73 M, stretched along the spin-perpendicular axis by the near-extremal-Kerr factor — not a perfect circle.
