@@ -18,12 +18,12 @@ A real-time, single-file WebGL2 renderer of a near-extremal Kerr black hole with
 No build step, no install. It is one HTML file:
 
 ```sh
-git clone https://github.com/<you>/gargantua.git
+git clone https://github.com/SabryIR/gargantua.git
 cd gargantua
 git checkout -- .   # or just open the html in your browser
 ```
 
-1. Open `index.html` (a.k.a. `gargantua-kerr-black-hole-a-0-995.html`) in any current desktop browser — **Chrome, Firefox, Edge, Safari 16+**, all with WebGL2 and ES-module import-map support.
+1. Open `index.html` in any current desktop browser — **Chrome, Firefox, Edge, Safari 16+**, all with WebGL2 and ES-module import-map support.
 2. First load needs an internet connection: three.js **r186** is pulled from `unpkg.com` via the inline import map.
 3. If a browser refuses module loads from a local `file://` URL, serve it anyway:
 
