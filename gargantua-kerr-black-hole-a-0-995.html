@@ -503,7 +503,7 @@ void main(){
   vec3 col=acc+bg;                                        /* additive disk + background */
   col+=photonRing(bNorm)*mask(bNorm);                     /* photon ring glows over everything */
 
-  gl_FragColor=vec4(col,uExposure);                       /* HDR linear -> three tonemaps */
+  gl_FragColor=vec4(col*uExposure, 1.0);                 /* composite opaques -> three tone maps                */
 }
 `;
 // ---------- Three.js setup()/animate() controller ----------
