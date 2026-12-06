@@ -644,6 +644,39 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'e' || e.key === 'E') rollSeed();
 });
 
+// ---------- panel wiring: the four range sliders (+ quality select) ----------
+// each handler reads the slider's value, refreshes its output readout, then
+// writes straight into the uniform/camera it drives
+function bindRange(el, out, fmt, apply) {
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const v = parseFloat(el.value);
+    if (Number.isNaN(v)) return;
+    if (out) out.textContent = fmt(v);
+    apply(v);
+  });
+}
+
+bindRange(document.getElementById('spin'),  document.getElementById('spinOut'),
+  v => v.toFixed(3), v => { uniformValues.uSpin.value = v; });
+bindRange(document.getElementById('bright'), document.getElementById('brightOut'),
+  v => v.toFixed(2), v => { uniformValues.uDiscBright.value = v; });
+bindRange(document.getElementById('fov'),    document.getElementById('fovOut'),
+  v => `${v}°`,     v => { cam.fov = v; cam.updateProjectionMatrix(); });
+bindRange(document.getElementById('exp'),    document.getElementById('expOut'),
+  v => v.toFixed(2), v => { uniformValues.uExposure.value = v; });
+
+// quality select: low 60 / medium 76 / high 96 march steps
+const qualityEl = document.getElementById('quality');
+const qualitySteps = { low: 60, medium: 76, high: 96 };
+if (qualityEl) {
+  const applyQuality = () => {
+    uniformValues.uMarchSteps.value = qualitySteps[qualityEl.value] || 76;
+  };
+  qualityEl.addEventListener('change', applyQuality);
+  applyQuality();                                   // sync once at startup
+}
+
 animate();
 </script>
 </body>
